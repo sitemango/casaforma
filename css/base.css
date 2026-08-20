@@ -1,0 +1,264 @@
+/* ============================================================
+   CASA FORMA — Base
+   Atmosphere, type, and the slow quiet of paper.
+   ============================================================ */
+
+body {
+  font-size: var(--step-0);
+  line-height: 1.65;
+  letter-spacing: 0.012em;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 80% -10%, rgba(255, 247, 226, 0.5), transparent 60%),
+    radial-gradient(100% 70% at 0% 110%, rgba(168, 136, 78, 0.07), transparent 55%);
+  color: var(--charcoal);
+  position: relative;
+}
+
+/* page lives above the ambient light field */
+main, .footer, .nav, .menu, .preloader { position: relative; z-index: 2; }
+
+/* anchor targets clear the fixed nav */
+[id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+em { font-style: italic; }
+
+p { max-width: 62ch; }
+
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ---------- typography helpers ---------- */
+.kicker, [class*="__kicker"], [class*="__eyebrow"], [class*="__index"],
+.room__no, .swatch__sub, .project__facts span, .palette,
+.contact__details span, .footer__label, .nav__link i, .menu__links i,
+.gallery__kicker, .statement__index {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  font-size: var(--step--2);
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---------- container ---------- */
+.wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+
+/* ============================================================
+   GRAIN — fine architectural paper / film texture
+   ============================================================ */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grain 7s steps(6) infinite;
+  will-change: transform;
+}
+@keyframes grain {
+  0%   { transform: translate(0,0); }
+  20%  { transform: translate(-2%, 1%); }
+  40%  { transform: translate(1%, -2%); }
+  60%  { transform: translate(-1%, 2%); }
+  80%  { transform: translate(2%, -1%); }
+  100% { transform: translate(0,0); }
+}
+@media (prefers-reduced-motion: reduce){ .grain{ animation: none; } }
+
+
+/* ============================================================
+   AMBIENT LIGHT FIELD — imperceptible daylight that drifts
+   with scroll (morning → noon → evening) and a glow that
+   softly follows the cursor. Lives above content, soft-light.
+   ============================================================ */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+.ambient__wash {
+  position: absolute;
+  inset: 0;
+  background: var(--light-morn);
+  opacity: 0.5;
+  transition: background 1.6s linear, opacity 1.6s linear;
+}
+.ambient__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70vmax;
+  height: 70vmax;
+  transform: translate(-50%, -50%) translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  background: radial-gradient(circle, rgba(255, 240, 210, 0.55) 0%, rgba(255, 240, 210, 0) 62%);
+  filter: blur(8px);
+  will-change: transform;
+}
+
+
+/* ============================================================
+   CURSOR — a quiet brass ring that breathes
+   ============================================================ */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  display: none;
+}
+.cursor__ring {
+  position: absolute;
+  width: 38px; height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid var(--brass-soft);
+  border-radius: 50%;
+  transition: width .5s var(--ease-soft), height .5s var(--ease-soft),
+              margin .5s var(--ease-soft), border-color .5s var(--ease-soft),
+              background-color .5s var(--ease-soft), backdrop-filter .5s var(--ease-soft);
+  backdrop-filter: blur(0px);
+}
+.cursor__dot {
+  position: absolute;
+  width: 4px; height: 4px;
+  margin: -2px 0 0 -2px;
+  background: var(--brass);
+  border-radius: 50%;
+  transition: opacity .4s var(--ease-soft);
+}
+.cursor__label {
+  position: absolute;
+  left: 26px; top: 22px;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.6rem;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .4s var(--ease-soft), transform .4s var(--ease-soft);
+}
+.cursor.is-active .cursor__ring {
+  width: 74px; height: 74px;
+  margin: -37px 0 0 -37px;
+  border-color: var(--brass);
+  background: rgba(233, 226, 212, 0.35);
+  backdrop-filter: blur(3px);
+}
+.cursor.is-active .cursor__dot { opacity: 0; }
+.cursor.is-active .cursor__label { opacity: 1; transform: translateY(0); }
+
+/* only on precise pointers */
+@media (hover: hover) and (pointer: fine) {
+  .cursor { display: block; }
+  body { cursor: none; }
+  a, button, [data-cursor], input, textarea, label { cursor: none; }
+}
+
+
+/* ============================================================
+   SCROLL PROGRESS — a hair of brass
+   ============================================================ */
+.progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  z-index: 9500;
+  background: transparent;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--brass) 40%, var(--brass-bright));
+  transform-origin: left;
+  transform: scaleX(0);
+  opacity: 0.6;
+}
+
+
+/* ============================================================
+   SHARED — text link with thin underline + glass hover
+   ============================================================ */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: var(--step--1);
+  color: var(--ink);
+  padding: 0.7em 1em;
+  z-index: 0;
+}
+.link-underline::before {            /* glass hover panel */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: rgba(233, 226, 212, 0.001);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition: background .7s var(--ease-soft), backdrop-filter .7s var(--ease-soft);
+  z-index: -1;
+}
+.link-underline::after {             /* thin underline */
+  content: "";
+  position: absolute;
+  left: 1em; right: 1em; bottom: 0.45em;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: right;
+  transform: scaleX(0.18);
+  opacity: 0.45;
+  transition: transform .9s var(--ease-soft), opacity .9s var(--ease-soft);
+}
+.link-underline:hover::before {
+  background: rgba(233, 226, 212, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.link-underline:hover::after {
+  transform-origin: left;
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+
+/* ============================================================
+   PRE-ANIMATION CLOAK
+   Hidden until GSAP reveals; an inline head-script adds .pre-anim
+   and a 4s safety removes it if anything fails to load.
+   ============================================================ */
+.pre-anim [data-reveal] { opacity: 0; transform: translateY(22px); }
+.pre-anim [data-line]   { opacity: 0; transform: translateY(0.18em); }
+.pre-anim [data-split]  { opacity: 0; }
+.pre-anim .room__media  { opacity: 0; }
+.pre-anim .gframe       { opacity: 0; }

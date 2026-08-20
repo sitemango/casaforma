@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e9e2d4" />
+
+  <title>Casa Forma — Architecture &amp; Interiors</title>
+  <meta name="description" content="Casa Forma is an architecture and interior design studio shaping quiet, timeless residences where light, material and proportion become the primary design." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Casa Forma — Architecture &amp; Interiors" />
+  <meta property="og:description" content="Designed to be lived in. A studio of light, material and proportion." />
+  <meta property="og:image" content="images/hero-morning.jpg" />
+
+  <!-- Favicon: a quiet architectural doorway -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e9e2d4'/%3E%3Crect x='11' y='7' width='10' height='18' fill='none' stroke='%232b2620' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='16' r='0.9' fill='%23a8884e'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+
+  <!-- cloak content until the app reveals it; safety reveals it if anything fails -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('pre-anim');
+      function reveal() { if (!window.__cfReady) d.classList.remove('pre-anim'); }
+      if (document.readyState === 'complete') setTimeout(reveal, 4000);
+      else window.addEventListener('load', function () { setTimeout(reveal, 4500); });
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       ATMOSPHERE LAYERS — grain, ambient light, cursor, progress
+       ============================================================ -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" id="ambient" aria-hidden="true">
+    <div class="ambient__wash"></div>
+    <div class="ambient__glow" id="ambientGlow"></div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__ring"></span>
+    <span class="cursor__dot"></span>
+    <span class="cursor__label"></span>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Preloader — a slow, quiet curtain lift -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__mark">Casa Forma</span>
+      <span class="preloader__line"><i></i></span>
+      <span class="preloader__word">Entering</span>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand" data-cursor="home">
+      <span class="nav__brand-name">Casa Forma</span>
+      <span class="nav__brand-sub">Architecture &amp; Interiors</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#rooms" class="nav__link"><i>01</i>Work</a>
+      <a href="#materials" class="nav__link"><i>02</i>Materials</a>
+      <a href="#about" class="nav__link"><i>03</i>Studio</a>
+      <a href="#contact" class="nav__link"><i>04</i>Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav__enquire" data-cursor="enquire">Enquire<span class="nav__enquire-dot"></span></a>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile / overlay menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__panel">
+      <nav class="menu__links" aria-label="Mobile">
+        <a href="#rooms"><i>01</i>Work</a>
+        <a href="#materials"><i>02</i>Materials</a>
+        <a href="#about"><i>03</i>Studio</a>
+        <a href="#contact"><i>04</i>Contact</a>
+      </nav>
+      <div class="menu__foot">
+        <p>hello@casaforma.studio</p>
+        <p>Copenhagen &nbsp;·&nbsp; Kyoto &nbsp;·&nbsp; Lisbon</p>
+      </div>
+    </div>
+  </div>
+
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO — the residence, before words
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero__scene">
+        <div class="hero__image">
+          <img src="images/hero-morning.jpg" alt="Sunlit minimalist living room at dawn with sheer linen curtains and a travertine table" fetchpriority="high" />
+        </div>
+        <canvas class="hero__dust" id="dust" aria-hidden="true"></canvas>
+        <div class="hero__light" data-depth="0.05" aria-hidden="true"></div>
+        <div class="hero__veil" aria-hidden="true"></div>
+        <div class="hero__sheer" data-depth="0.03" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__content">
+        <div class="hero__top">
+          <span class="hero__eyebrow" data-reveal>Est. 2014 — A Studio of Light</span>
+          <span class="hero__top-meta" data-reveal>Kyoto &nbsp;·&nbsp; Copenhagen &nbsp;·&nbsp; Lisbon</span>
+        </div>
+
+        <div class="hero__bottom">
+          <div class="hero__tagline" data-depth="0.04">
+            <span data-reveal class="hero__tagline-1">Architecture &amp; interiors</span>
+            <span data-reveal class="hero__tagline-2">for a life lived <em>slowly.</em></span>
+          </div>
+          <a href="#rooms" class="scrollcue" data-cursor="enter" aria-label="Enter the residence">
+            <span>Enter the residence</span>
+            <span class="scrollcue__line"><i></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         STATEMENT I — the thesis
+         ============================================================ -->
+    <section class="statement statement--one" aria-label="Introduction">
+      <p class="statement__index">i &nbsp;—&nbsp; thesis</p>
+      <h2 class="statement__title" data-split>
+        Designed<br/>to be<br/><em>lived.</em>
+      </h2>
+      <p class="statement__foot" data-reveal>Not staged. Not styled. Simply lived in.</p>
+    </section>
+
+
+    <!-- ============================================================
+         INTRO — a quiet paragraph
+         ============================================================ -->
+    <section class="intro">
+      <div class="intro__inner">
+        <p class="intro__lead" data-reveal>
+          We build residences where the architecture disappears into feeling —
+          where the morning is a material, and silence is the most expensive thing in the room.
+        </p>
+        <div class="intro__meta" data-reveal>
+          <div><span>Practice</span><span>Architecture &amp; Interiors</span></div>
+          <div><span>Since</span><span>2014</span></div>
+          <div><span>Homes</span><span>Forty‑one</span></div>
+          <div><span>Studios</span><span>Copenhagen · Kyoto</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         ROOMS — walking through the home
+         ============================================================ -->
+    <section class="rooms" id="rooms" aria-label="The residence, room by room">
+      <header class="rooms__head" data-reveal>
+        <p class="rooms__kicker">ii &nbsp;—&nbsp; the residence</p>
+        <h2 class="rooms__heading">A house, read<br/>like a sentence.</h2>
+      </header>
+
+      <!-- 01 LIVING -->
+      <article class="room room--full" data-room>
+        <div class="room__media">
+          <img src="images/hero-morning.jpg" alt="Living room bathed in low morning light" loading="lazy" />
+        </div>
+        <div class="room__caption">
+          <span class="room__no">01</span>
+          <h3 class="room__name">Living</h3>
+          <p class="room__poem">A room that holds the morning until it is ready to let it go.</p>
+          <p class="room__meta">House of Quiet Light &nbsp;·&nbsp; Kyoto &nbsp;·&nbsp; 2023</p>
+        </div>
+      </article>
+
+      <!-- 02 KITCHEN -->
+      <article class="room room--left" data-room>
+        <div class="room__media">
+          <img src="images/kitchen.jpg" alt="Minimalist oak and stone kitchen in soft daylight" loading="lazy" />
+        </div>
+        <div class="room__caption room__caption--right">
+          <span class="room__no">02</span>
+          <h3 class="room__name">Kitchen</h3>
+          <p class="room__poem">Where the day gathers, slowly, around a long stone table.</p>
+          <p class="room__meta">The Long Table &nbsp;·&nbsp; Copenhagen &nbsp;·&nbsp; 2022</p>
+        </div>
+      </article>
+
+      <!-- 03 BEDROOM -->
+      <article class="room room--right" data-room>
+        <div class="room__media">
+          <img src="images/bedroom.jpg" alt="Serene oak and linen bedroom in early light" loading="lazy" />
+        </div>
+        <div class="room__caption room__caption--left">
+          <span class="room__no">03</span>
+          <h3 class="room__name">Bedroom</h3>
+          <p class="room__poem">Soft light on linen. The architecture learns to whisper.</p>
+          <p class="room__meta">Sleeping Pavilion &nbsp;·&nbsp; Lisbon &nbsp;·&nbsp; 2024</p>
+        </div>
+      </article>
+
+      <!-- 04 COURTYARD -->
+      <article class="room room--full" data-room>
+        <div class="room__media">
+          <img src="images/courtyard.jpg" alt="Concrete courtyard with a tree and reflecting pool" loading="lazy" />
+        </div>
+        <div class="room__caption">
+          <span class="room__no">04</span>
+          <h3 class="room__name">Courtyard</h3>
+          <p class="room__poem">Stillness, made of stone, water and a single tree.</p>
+          <p class="room__meta">Courtyard House &nbsp;·&nbsp; Marfa &nbsp;·&nbsp; 2021</p>
+        </div>
+      </article>
+
+      <!-- 05 BATHROOM -->
+      <article class="room room--right" data-room>
+        <div class="room__media">
+          <img src="images/bathroom.jpg" alt="Travertine bathroom with a stone basin and brass fittings" loading="lazy" />
+        </div>
+        <div class="room__caption room__caption--left">
+          <span class="room__no">05</span>
+          <h3 class="room__name">Bath</h3>
+          <p class="room__poem">Water, stone, and the small ritual of being alone.</p>
+          <p class="room__meta">Bath in Travertine &nbsp;·&nbsp; Kyoto &nbsp;·&nbsp; 2023</p>
+        </div>
+      </article>
+
+      <!-- 06 STUDIO -->
+      <article class="room room--left" data-room>
+        <div class="room__media">
+          <img src="images/studio.jpg" alt="Minimal studio desk with brass lamp and drawings" loading="lazy" />
+        </div>
+        <div class="room__caption room__caption--right">
+          <span class="room__no">06</span>
+          <h3 class="room__name">Studio</h3>
+          <p class="room__poem">A room kept for thinking slowly, and drawing by hand.</p>
+          <p class="room__meta">The Studio &nbsp;·&nbsp; Copenhagen &nbsp;·&nbsp; 2020</p>
+        </div>
+      </article>
+
+      <!-- 07 GARDEN -->
+      <article class="room room--full" data-room>
+        <div class="room__media">
+          <img src="images/garden.jpg" alt="Minimal walled garden with gravel and stepping stones at golden hour" loading="lazy" />
+        </div>
+        <div class="room__caption">
+          <span class="room__no">07</span>
+          <h3 class="room__name">Garden</h3>
+          <p class="room__poem">The architecture does not end at the wall. It continues, quieter.</p>
+          <p class="room__meta">Walled Garden &nbsp;·&nbsp; Comporta &nbsp;·&nbsp; 2024</p>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- ============================================================
+         STATEMENT II — light
+         ============================================================ -->
+    <section class="statement statement--two" aria-label="On light">
+      <p class="statement__index">iii &nbsp;—&nbsp; light</p>
+      <h2 class="statement__title" data-split>
+        Where<br/>light becomes<br/><em>architecture.</em>
+      </h2>
+      <p class="statement__foot" data-reveal>We do not finish a wall. We finish a shadow.</p>
+    </section>
+
+
+    <!-- ============================================================
+         MATERIALS — detail reveals
+         ============================================================ -->
+    <section class="materials" id="materials" aria-label="Materials">
+      <header class="materials__head" data-reveal>
+        <p class="materials__kicker">iv &nbsp;—&nbsp; materials</p>
+        <h2 class="materials__heading">Six surfaces,<br/>chosen by hand.</h2>
+        <p class="materials__note">Move close. Each has a place it came from.</p>
+      </header>
+
+      <div class="materials__grid">
+
+        <!-- Travertine (photo) -->
+        <article class="swatch" data-anno>
+          <div class="swatch__surface swatch--photo">
+            <img src="images/mat-travertine.jpg" alt="Italian travertine close up" loading="lazy" />
+          </div>
+          <svg class="swatch__guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="g h" x1="0" y1="22" x2="40" y2="22"/><line class="g v" x1="40" y1="0" x2="40" y2="22"/>
+            <line class="g h" x1="60" y1="22" x2="100" y2="22"/><line class="g v" x1="60" y1="0" x2="60" y2="22"/>
+            <circle class="g c" cx="50" cy="22" r="1.1"/>
+          </svg>
+          <div class="swatch__label">
+            <span class="swatch__name">Italian Travertine</span>
+            <span class="swatch__sub">Tivoli, Lazio &nbsp;·&nbsp; honed by hand</span>
+          </div>
+        </article>
+
+        <!-- Oak (photo) -->
+        <article class="swatch" data-anno>
+          <div class="swatch__surface swatch--photo">
+            <img src="images/mat-oak.jpg" alt="European oak close up" loading="lazy" />
+          </div>
+          <svg class="swatch__guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="g h" x1="0" y1="68" x2="40" y2="68"/><line class="g v" x1="40" y1="68" x2="40" y2="100"/>
+            <line class="g h" x1="60" y1="68" x2="100" y2="68"/><line class="g v" x1="60" y1="68" x2="60" y2="100"/>
+            <circle class="g c" cx="50" cy="68" r="1.1"/>
+          </svg>
+          <div class="swatch__label">
+            <span class="swatch__name">European Oak</span>
+            <span class="swatch__sub">Quercus robur &nbsp;·&nbsp; fumed + oiled</span>
+          </div>
+        </article>
+
+        <!-- Concrete (photo) -->
+        <article class="swatch" data-anno>
+          <div class="swatch__surface swatch--photo">
+            <img src="images/mat-concrete.jpg" alt="Cast concrete close up" loading="lazy" />
+          </div>
+          <svg class="swatch__guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="g h" x1="0" y1="22" x2="40" y2="22"/><line class="g v" x1="40" y1="0" x2="40" y2="22"/>
+            <line class="g h" x1="60" y1="22" x2="100" y2="22"/><line class="g v" x1="60" y1="0" x2="60" y2="22"/>
+            <circle class="g c" cx="50" cy="22" r="1.1"/>
+          </svg>
+          <div class="swatch__label">
+            <span class="swatch__name">Cast Concrete</span>
+            <span class="swatch__sub">Poured in situ &nbsp;·&nbsp; warm grey</span>
+          </div>
+        </article>
+
+        <!-- Plaster (CSS) -->
+        <article class="swatch" data-anno>
+          <div class="swatch__surface swatch--plaster" aria-hidden="true"></div>
+          <svg class="swatch__guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="g h" x1="0" y1="68" x2="40" y2="68"/><line class="g v" x1="40" y1="68" x2="40" y2="100"/>
+            <line class="g h" x1="60" y1="68" x2="100" y2="68"/><line class="g v" x1="60" y1="68" x2="60" y2="100"/>
+            <circle class="g c" cx="50" cy="68" r="1.1"/>
+          </svg>
+          <div class="swatch__label">
+            <span class="swatch__name">Hand‑Finished Plaster</span>
+            <span class="swatch__sub">Clay &amp; lime &nbsp;·&nbsp; troweled in seven passes</span>
+          </div>
+        </article>
+
+        <!-- Linen (SVG) -->
+        <article class="swatch" data-anno>
+          <div class="swatch__surface swatch--linen" aria-hidden="true">
+            <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <rect width="8" height="8" fill="#e7dcc4"/>
+                  <rect x="0" y="0" width="8" height="4" fill="#ded0b3"/>
+                  <rect x="0" y="4" width="4" height="4" fill="#e2d4b6"/>
+                </pattern>
+              </defs>
+              <rect width="120" height="120" fill="url(#weave)"/>
+            </svg>
+          </div>
+          <svg class="swatch__guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="g h" x1="0" y1="22" x2="40" y2="22"/><line class="g v" x1="40" y1="0" x2="40" y2="22"/>
+            <line class="g h" x1="60" y1="22" x2="100" y2="22"/><line class="g v" x1="60" y1="0" x2="60" y2="22"/>
+            <circle class="g c" cx="50" cy="22" r="1.1"/>
+          </svg>
+          <div class="swatch__label">
+            <span class="swatch__name">Natural Linen</span>
+            <span class="swatch__sub">Belgian flax &nbsp;·&nbsp; stonewashed, undyed</span>
+          </div>
+        </article>
+
+        <!-- Brass (CSS) -->
+        <article class="swatch" data-anno>
+          <div class="swatch__surface swatch--brass" aria-hidden="true"></div>
+          <svg class="swatch__guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="g h" x1="0" y1="68" x2="40" y2="68"/><line class="g v" x1="40" y1="68" x2="40" y2="100"/>
+            <line class="g h" x1="60" y1="68" x2="100" y2="68"/><line class="g v" x1="60" y1="68" x2="60" y2="100"/>
+            <circle class="g c" cx="50" cy="68" r="1.1"/>
+          </svg>
+          <div class="swatch__label">
+            <span class="swatch__name">Brushed Brass</span>
+            <span class="swatch__sub">Solid &nbsp;·&nbsp; left to patinate with time</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         GALLERY — a flowing exhibition
+         ============================================================ -->
+    <section class="gallery" id="gallery" aria-label="Selected work">
+      <header class="gallery__head" data-reveal>
+        <p class="gallery__kicker">v &nbsp;—&nbsp; selected work</p>
+        <h2 class="gallery__heading">An exhibition,<br/>not a grid.</h2>
+      </header>
+
+      <div class="gallery__field">
+        <figure class="gframe gframe--xl" data-gallery style="--w:78vw;--sh:0vw;--rt:-0.4deg;">
+          <img src="images/courtyard.jpg" alt="Concrete courtyard house" loading="lazy" />
+          <figcaption><b>Courtyard House</b><span>Marfa &nbsp;·&nbsp; 2021</span></figcaption>
+        </figure>
+
+        <figure class="gframe gframe--p gframe--lift" data-gallery style="--w:30vw;--sh:-19vw;--rt:1.2deg;">
+          <img src="images/bathroom.jpg" alt="Travertine bathroom" loading="lazy" />
+          <figcaption><b>Bath in Travertine</b><span>Kyoto &nbsp;·&nbsp; 2023</span></figcaption>
+        </figure>
+
+        <figure class="gframe gframe--l" data-gallery style="--w:52vw;--sh:17vw;--rt:-0.8deg;">
+          <img src="images/bedroom.jpg" alt="Linen bedroom" loading="lazy" />
+          <figcaption><b>Sleeping Pavilion</b><span>Lisbon &nbsp;·&nbsp; 2024</span></figcaption>
+        </figure>
+
+        <figure class="gframe gframe--p gframe--lift" data-gallery style="--w:27vw;--sh:-22vw;--rt:-1.4deg;">
+          <img src="images/kitchen.jpg" alt="Oak kitchen" loading="lazy" />
+          <figcaption><b>The Long Table</b><span>Copenhagen &nbsp;·&nbsp; 2022</span></figcaption>
+        </figure>
+
+        <figure class="gframe gframe--xl" data-gallery style="--w:74vw;--sh:5vw;--rt:0.5deg;">
+          <img src="images/garden.jpg" alt="Walled garden" loading="lazy" />
+          <figcaption><b>Walled Garden</b><span>Comporta &nbsp;·&nbsp; 2024</span></figcaption>
+        </figure>
+
+        <figure class="gframe gframe--p gframe--lift" data-gallery style="--w:33vw;--sh:18vw;--rt:1deg;">
+          <img src="images/studio.jpg" alt="The studio" loading="lazy" />
+          <figcaption><b>The Studio</b><span>Copenhagen &nbsp;·&nbsp; 2020</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         STATEMENT III — space
+         ============================================================ -->
+    <section class="statement statement--three" aria-label="On space">
+      <p class="statement__index">vi &nbsp;—&nbsp; space</p>
+      <h2 class="statement__title" data-split>
+        Space<br/>is the<br/><em>luxury.</em>
+      </h2>
+      <p class="statement__foot" data-reveal>We give rooms more air than they need.</p>
+    </section>
+
+
+    <!-- ============================================================
+         PROJECT — editorial case study
+         ============================================================ -->
+    <section class="project" id="project" aria-label="Featured project">
+      <header class="project__head" data-reveal>
+        <p class="project__kicker">vii &nbsp;—&nbsp; case study</p>
+        <div class="project__mast">
+          <h2 class="project__title">House of<br/>Quiet Light</h2>
+          <ul class="project__facts">
+            <li><span>Type</span><span>Private residence</span></li>
+            <li><span>Place</span><span>Kyoto, Japan</span></li>
+            <li><span>Year</span><span>2023</span></li>
+            <li><span>Area</span><span>340 m²</span></li>
+            <li><span>Status</span><span>Completed</span></li>
+          </ul>
+        </div>
+      </header>
+
+      <figure class="project__hero" data-reveal>
+        <img src="images/courtyard.jpg" alt="House of Quiet Light courtyard" loading="lazy" />
+        <figcaption>A central courtyard draws daylight into every room, all day.</figcaption>
+      </figure>
+
+      <div class="project__body">
+        <div class="project__col project__col--text">
+          <p class="project__lede" data-reveal>
+            Built around a single tree, the house is an instrument for measuring the hours.
+            Walls of cast concrete and hand‑troweled plaster hold a long, slow light that
+            crosses the floor like a clock without numbers.
+          </p>
+          <p data-reveal>
+            Three thresholds — court, corridor, room — repeat in plan and section, so that
+            moving through the house always feels like arriving. Nothing is loud. Every door
+            is the same height as every window.
+          </p>
+        </div>
+
+        <!-- Floor plan -->
+        <figure class="project__drawing" data-reveal>
+          <svg viewBox="0 0 320 240" role="img" aria-label="Floor plan of House of Quiet Light">
+            <g fill="none" stroke="#201c16" stroke-width="1">
+              <rect x="20" y="20" width="280" height="200"/>
+              <line x1="20" y1="120" x2="180" y2="120"/>
+              <line x1="180" y1="20" x2="180" y2="220"/>
+              <line x1="180" y1="140" x2="300" y2="140"/>
+              <line x1="240" y1="140" x2="240" y2="220"/>
+              <!-- courtyard tree -->
+              <circle cx="130" cy="170" r="26" stroke="#a8884e"/>
+              <circle cx="130" cy="170" r="14" stroke="#a8884e"/>
+            </g>
+            <g font-family="Jost, sans-serif" font-size="6" fill="#6f6759" letter-spacing="1">
+              <text x="90" y="74">LIVING</text>
+              <text x="230" y="74">KITCHEN</text>
+              <text x="40" y="170">BED</text>
+              <text x="118" y="206">COURT</text>
+              <text x="262" y="180">BATH</text>
+              <text x="200" y="134">ENTRY</text>
+            </g>
+            <g stroke="#a8884e" stroke-width="0.75">
+              <line x1="120" y1="6" x2="140" y2="6"/>
+              <text x="150" y="8" font-size="5" fill="#a8884e" stroke="none" font-family="Jost, sans-serif" letter-spacing="1">N</text>
+            </g>
+          </svg>
+          <figcaption>Plan — 1:200 &nbsp;·&nbsp; north to top</figcaption>
+        </figure>
+      </div>
+
+      <!-- Palette + light study -->
+      <div class="project__study">
+        <div class="project__study-block" data-reveal>
+          <h3 class="project__study-h">Material palette</h3>
+          <ul class="palette">
+            <li><span class="palette__chip" style="background:#e9e2d4"></span>Plaster</li>
+            <li><span class="palette__chip" style="background:#8f877a"></span>Concrete</li>
+            <li><span class="palette__chip" style="background:#dcc7a8"></span>Travertine</li>
+            <li><span class="palette__chip" style="background:#b8935f"></span>Oak</li>
+            <li><span class="palette__chip" style="background:#c4a361"></span>Brass</li>
+            <li><span class="palette__chip" style="background:#2b2620"></span>Ink</li>
+          </ul>
+        </div>
+
+        <div class="project__study-block project__light" data-reveal>
+          <h3 class="project__study-h">Light study</h3>
+          <div class="lightstudy" aria-hidden="true">
+            <div class="lightstudy__bar"><i style="--p:8%"></i><span>06:00</span></div>
+            <div class="lightstudy__bar"><i style="--p:34%"></i><span>09:00</span></div>
+            <div class="lightstudy__bar"><i style="--p:72%"></i><span>12:00</span></div>
+            <div class="lightstudy__bar"><i style="--p:52%"></i><span>15:00</span></div>
+            <div class="lightstudy__bar"><i style="--p:20%"></i><span>18:00</span></div>
+          </div>
+          <p class="project__study-note">Daylight on the living‑room floor, measured across the seasons.</p>
+        </div>
+
+        <!-- Construction detail (section) -->
+        <div class="project__study-block" data-reveal>
+          <h3 class="project__study-h">Construction detail</h3>
+          <figure class="project__drawing project__drawing--sm">
+            <svg viewBox="0 0 320 140" role="img" aria-label="Wall section detail">
+              <g fill="none" stroke="#201c16" stroke-width="1">
+                <rect x="30" y="30" width="120" height="80"/>
+                <line x1="30" y1="50" x2="150" y2="50"/>
+                <line x1="30" y1="70" x2="150" y2="70"/>
+                <line x1="150" y1="110" x2="240" y2="70"/>
+                <line x1="150" y1="30" x2="240" y2="-10"/>
+                <line x1="40" y1="110" x2="300" y2="110"/>
+              </g>
+              <g stroke="#a8884e" stroke-width="0.6">
+                <line x1="90" y1="40" x2="90" y2="20"/>
+                <line x1="86" y1="20" x2="94" y2="20"/>
+              </g>
+              <g font-family="Jost, sans-serif" font-size="5.5" fill="#6f6759" letter-spacing="0.5">
+                <text x="160" y="34">plaster 12mm</text>
+                <text x="160" y="54">oak battens</text>
+                <text x="160" y="74">concrete 220mm</text>
+                <text x="200" y="104">oak floor</text>
+              </g>
+            </svg>
+            <figcaption>Section — wall to floor, 1:20</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="project__cta" data-reveal>
+        <a href="#contact" class="link-underline" data-cursor="commission">Commission a residence</a>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         ABOUT — the studio
+         ============================================================ -->
+    <section class="about" id="about" aria-label="Studio">
+      <div class="about__grid">
+        <div class="about__portrait" data-reveal>
+          <div class="about__portrait-frame" data-depth="0.08">
+            <img src="images/studio.jpg" alt="Inside the Casa Forma studio at a quiet desk" loading="lazy" />
+          </div>
+          <span class="about__portrait-cap">The studio, Copenhagen — sketched by hand before it is drawn by machine.</span>
+        </div>
+
+        <div class="about__copy">
+          <p class="about__kicker" data-reveal>viii &nbsp;—&nbsp; the studio</p>
+          <h2 class="about__heading" data-reveal>A practice of patience.</h2>
+
+          <p class="about__body" data-reveal>
+            Casa Forma began in 2014 with a single question: <em>what does a home
+            sound like when it is quiet?</em> We build slowly, often by hand, and only
+            ever a few houses each year. We believe a room is finished not when nothing
+            more can be added, but when nothing more can be taken away.
+          </p>
+          <p class="about__body" data-reveal>
+            Every project begins on paper, with graphite and tracing, and ends in
+            plaster, stone and oak — in light that moves the way the client had not yet
+            imagined they wanted.
+          </p>
+
+          <ul class="about__principles" data-reveal>
+            <li><span>I</span>Light</li>
+            <li><span>II</span>Material</li>
+            <li><span>III</span>Proportion</li>
+            <li><span>IV</span>Silence</li>
+            <li><span>V</span>Time</li>
+          </ul>
+        </div>
+
+        <!-- Architectural sketch -->
+        <figure class="about__sketch" data-reveal aria-hidden="true">
+          <svg viewBox="0 0 300 200" role="img" aria-label="Sketch">
+            <g fill="none" stroke="#201c16" stroke-width="0.8" stroke-linecap="round">
+              <path d="M30 170 L30 70 L120 40 L210 70 L210 170"/>
+              <path d="M30 110 L210 110"/>
+              <path d="M70 170 L70 110"/>
+              <path d="M120 170 L120 110"/>
+              <path d="M165 170 L165 110"/>
+              <path d="M50 150 L60 150 M52 148 L52 152"/>
+              <path d="M90 150 L100 150 M92 148 L92 152"/>
+              <path d="M138 150 L150 150 M140 148 L140 152"/>
+              <path d="M180 150 L192 150 M182 148 L182 152"/>
+            </g>
+          </svg>
+          <figcaption>First sketch — House of Quiet Light, 2019</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CONTACT — the architect's desk
+         ============================================================ -->
+    <section class="contact" id="contact" aria-label="Contact">
+      <div class="desk" aria-hidden="true">
+        <div class="desk__surface"></div>
+        <div class="desk__paper"></div>
+        <div class="desk__ruler"></div>
+        <div class="desk__shadow"></div>
+      </div>
+
+      <div class="contact__inner">
+        <div class="contact__intro" data-reveal>
+          <p class="contact__kicker">ix &nbsp;—&nbsp; begin</p>
+          <h2 class="contact__heading">Tell us about<br/>the home you<br/><em>are imagining.</em></h2>
+          <p class="contact__sub">We take on a small number of residences each year. A short note is enough to begin.</p>
+
+          <ul class="contact__details">
+            <li><span>Studio</span><span>Atelier 4, Sankt Annæ Plads, Copenhagen</span></li>
+            <li><span>Mail</span><span>hello@casaforma.studio</span></li>
+            <li><span>Hours</span><span>By appointment, Tuesday — Friday</span></li>
+          </ul>
+        </div>
+
+        <form class="contact__form" id="contactForm" novalidate data-reveal>
+          <label class="field">
+            <span>Your name</span>
+            <input type="text" name="name" autocomplete="name" required />
+            <i></i>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+            <i></i>
+          </label>
+          <label class="field">
+            <span>The project</span>
+            <input type="text" name="project" placeholder="A house by the sea, a small apartment…" />
+            <i></i>
+          </label>
+          <label class="field field--area">
+            <span>A few words</span>
+            <textarea name="message" rows="4"></textarea>
+            <i></i>
+          </label>
+
+          <button type="submit" class="contact__submit" data-cursor="send">
+            <span>Begin a project</span>
+            <svg viewBox="0 0 40 8" aria-hidden="true"><line x1="0" y1="4" x2="38" y2="4"/><polyline points="33,1 38,4 33,7"/></svg>
+          </button>
+          <p class="contact__confirm" id="contactConfirm" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__wordmark" aria-hidden="true">Casa&nbsp;Forma</div>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col">
+        <p class="footer__label">Studio</p>
+        <p>Architecture &amp; Interiors<br/>Founded 2014</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">Visit</p>
+        <p>Copenhagen<br/>Kyoto &nbsp;·&nbsp; Lisbon</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">Elsewhere</p>
+        <p><a href="#" data-cursor="view">Instagram</a><br/><a href="#" data-cursor="view">Journal</a><br/><a href="#" data-cursor="view">Press</a></p>
+      </div>
+      <div class="footer__col footer__col--cta">
+        <p class="footer__label">Write</p>
+        <p><a href="#contact" data-cursor="write">hello@casaforma.studio</a></p>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© <span id="year">2026</span> Casa Forma</span>
+      <span>Crafted with light &nbsp;·&nbsp; All rights reserved</span>
+      <a href="#hero" class="footer__top-link" data-cursor="top">Return to the top ↑</a>
+    </div>
+  </footer>
+
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
+  <!-- Application -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
